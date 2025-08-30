@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamiya bilang Solusyon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: bold;
+            color: #555;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .clickable-cell {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .clickable-cell::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: transparent;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .cell-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            transition: filter 2s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .active-animation {
+            animation: glowPulse 2s infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            0% { 
+                filter: hue-rotate(0deg) saturate(1); 
+                box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+            }
+            33% { 
+                filter: hue-rotate(120deg) saturate(1.5); 
+                box-shadow: 0 0 20px rgba(40, 167, 69, 0.7);
+            }
+            66% { 
+                filter: hue-rotate(240deg) saturate(1.2); 
+                box-shadow: 0 0 30px rgba(220, 53, 69, 0.6);
+            }
+            100% { 
+                filter: hue-rotate(360deg) saturate(1); 
+                box-shadow: 0 0 40px rgba(255, 193, 7, 0.8);
+            }
+        }
+
+        .voice-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-size: 14px;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .voice-indicator.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 22px;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relasyong Panlipunan: Polygamiya bilang Alternatibo</h1>
+        
+        <div class="table-container">
+            <table id="relationshipTable">
+                <thead>
+                    <tr>
+                        <th>Kategorya</th>
+                        <th>Monogamiya (Red Flag)</th>
+                        <th>Polygamiya (Green Flag)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="clickable-cell" data-text="Ang tradisyunal na monogamiya ay nagbibigay ng ilusion ng seguridad pero sa katunayan ay nagdadala ng matinding panganib ng pag-iisa at pagdurusa kapag nabigo.">Seguridad</td>
+                        <td class="clickable-cell" data-text="Matinding pagdurusa kapag nabigo. Depende sa isa lamang tao para sa emosyonal na suporta.">Mataas na panganib ng pag-iisa</td>
+                        <td class="clickable-cell" data-text="Mas ligtas dahil hindi ka depende sa isa lamang. Mayroon kang backup na mga kasosyo na maaaring magbigay ng suporta.">Mababang panganib ng pag-iisa</td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell" data-text="Ang polygamiya ay isang modernong diskarte sa relasyon na sumasalamin sa mga pagbabago sa lipunan at indibidwal na pangangailangan.">Filosopiya</td>
+                        <td class="clickable-cell" data-text="Nakabatay sa tradisyon ng 'isa-isang' relasyon, madalas na may mga hindi malinaw na ekspektasyon at limitasyon.">Tradisyonal at restriktibo</td>
+                        <td class="clickable-cell" data-text="Modernong diskarte na pinapahintulot ang mas malawak na pagpapahayag ng pagmamahal at pag-unawa sa iba't ibang mga pangangailangan.">Liberal at adaptableng</td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell" data-text="Ang mga nakaraang pagkabigo sa monogamiya ay nagpalakas ng paniniwala ko na kailangan ng alternatibo para sa kaligtasan ng puso at utak.">Karanasan</td>
+                        <td class="clickable-cell" data-text="Nagresulta sa matinding sakit at pagkabigo, lalo na sa mga sitwasyong kung saan ang isa ay nagche-cheat o nagmove on nang mabilis.">Traumatiko at mapanganib</td>
+                        <td class="clickable-cell" data-text="Nagbibigay ng espasyo para sa pag-unlad at pagtutulong-tulong sa loob ng relasyon, na nagdaragdag ng lakas sa bawat kasosyo.">Healing at mapagpalaya</td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell" data-text="Ang layunin ay protektahan ang sarili mula sa masakit na karanasan ng pag-iisa at pagdurusa sa pamamagitan ng maramihang koneksiyon.">Layunin</td>
+                        <td class="clickable-cell" data-text="Nagbibigay ng false sense of security na maaaring magresulta sa mas matinding pagdurusa kapag nabigo.">False sense of security</td>
+                        <td class="clickable-cell" data-text="Nagbibigay ng tunay na seguridad sa pamamagitan ng maraming source ng suporta at pagmamahal.">Tunay na seguridad</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="voice-indicator" id="voiceIndicator">Naririnig ang boses...</div>
+
+    <script>
+        // Audio synthesis using Web Speech API
+        const synth = window.speechSynthesis;
+        let currentUtterance = null;
+
+        // Table data with images
+        const tableData = [
+            {
+                category: "Seguridad",
+                monoText: "Matinding pagdurusa kapag nabigo. Depende sa isa lamang tao para sa emosyonal na suporta.",
+                polyText: "Mas ligtas dahil hindi ka depende sa isa lamang. Mayroon kang backup na mga kasosyo na maaaring magbigay ng suporta."
+            },
+            {
+                category: "Filosopiya",
+                monoText: "Nakabatay sa tradisyon ng 'isa-isang' relasyon, madalas na may mga hindi malinaw na ekspektasyon at limitasyon.",
+                polyText: "Modernong diskarte na pinapahintulot ang mas malawak na pagpapahayag ng pagmamahal at pag-unawa sa iba't ibang mga pangangailangan."
+            },
+            {
+                category: "Karanasan",
+                monoText: "Nagresulta sa matinding sakit at pagkabigo, lalo na sa mga sitwasyong kung saan ang isa ay nagche-cheat o nagmove on nang mabilis.",
+                polyText: "Nagbibigay ng espasyo para sa pag-unlad at pagtutulong-tulong sa loob ng relasyon, na nagdaragdag ng lakas sa bawat kasosyo."
+            },
+            {
+                category: "Layunin",
+                monoText: "Nagbibigay ng false sense of security na maaaring magresulta sa mas matinding pagdurusa kapag nabigo.",
+                polyText: "Nagbibigay ng tunay na seguridad sa pamamagitan ng maraming source ng suporta at pagmamahal."
+            }
+        ];
+
+        // Add images to table cells
+        function addImagesToCells() {
+            const cells = document.querySelectorAll('.clickable-cell');
+            cells.forEach((cell, index) => {
+                if (!cell.querySelector('img')) {
+                    const img = document.createElement('img');
+                    img.src = `https://picsum.photos/seed/${index + 1}/300/150.jpg`;
+                    img.alt = cell.textContent;
+                    img.className = 'cell-image';
+                    cell.appendChild(img);
+                    
+                    // Store original text
+                    cell.setAttribute('data-original-text', cell.textContent);
+                }
+            });
+        }
+
+        // Initialize images
+        addImagesToCells();
+
+        // Handle cell clicks
+        document.getElementById('relationshipTable').addEventListener('click', function(e) {
+            const cell = e.target.closest('.clickable-cell');
+            if (cell && !cell.classList.contains('animating')) {
+                playVoice(cell.getAttribute('data-text'));
+                animateCell(cell);
+            }
+        });
+
+        // Animate cell with glow effect
+        function animateCell(cell) {
+            cell.classList.add('animating', 'active-animation');
+            
+            setTimeout(() => {
+                cell.classList.remove('active-animation');
+                
+                setTimeout(() => {
+                    cell.classList.remove('animating');
+                }, 2000);
+            }, 2000);
+        }
+
+        // Play voice with text-to-speech
+        function playVoice(text) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'tl-PH'; // Tagalog language
+            utterance.rate = 0.9;     // Slightly slower for better understanding
+            utterance.pitch = 1.0;   // Normal pitch
+            
+            currentUtterance = utterance;
+            
+            // Show voice indicator
+            const indicator = document.getElementById('voiceIndicator');
+            indicator.classList.add('show');
+            
+            utterance.onstart = () => {
+                indicator.textContent = "Naririnig ang boses...";
+            };
+            
+            utterance.onend = () => {
+                indicator.classList.remove('show');
+            };
+            
+            utterance.onerror = () => {
+                indicator.classList.remove('show');
+            };
+            
+            synth.speak(utterance);
+        }
+
+        // Responsive handling
+        window.addEventListener('resize', addImagesToCells);
+
+        // Prevent skipping by ensuring full audio plays
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden && synth.speaking) {
+                synth.pause();
+            } else if (!document.hidden && currentUtterance) {
+                synth.resume();
+            }
+        });
+    </script>
+</body>
+</html>
